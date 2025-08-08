@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>示例查看器</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+        
+        .example-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .example-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .example-description {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: background-color 0.3s;
+        }
+        
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .not-found {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .not-found h2 {
+            font-size: 3rem;
+            color: #e74c3c;
+        }
+        
+        .not-found p {
+            font-size: 1.5rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Three.js 示例查看器</h1>
+    </header>
+    
+    <div class="container">
+        <div id="exampleContainer">
+            <!-- 示例内容将在这里动态加载 -->
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2022-<span id="currentYear"></span> Three.js 示例导航 | @Sogrey | 基于 <a href="https://threejs.org/" target="_blank" style="color: white;">Three.js</a> 技术构建</p>
+    </footer>
+    
+    <script>
+        // 获取当前示例ID
+        const exampleId = window.location.hash.substring(1);
+        const exampleContainer = document.getElementById('exampleContainer');
+        
+        // 示例内容
+        const examples = {
+            'basic-geometry-cube': {
+                title: '立方体',
+                description: '创建一个简单的立方体，并添加基本的旋转动画',
+                content: `
+                    <div class="example-content">
+                        <h2 class="example-title">立方体示例</h2>
+                        <p class="example-description">这是一个简单的立方体示例页面。在完整版本中，这里会显示一个Three.js渲染的立方体。</p>
+                        <div style="width: 200px; height: 200px; background-color: #3498db; margin: 0 auto; transform: perspective(500px) rotateY(30deg) rotateX(20deg);"></div>
+                        <a href="../index.html" class="back-btn">返回首页</a>
+                    </div>
+                `
+            },
+            'basic-geometry-sphere': {
+                title: '球体',
+                description: '创建一个带有纹理的球体，模拟行星效果',
+                content: `
+                    <div class="example-content">
+                        <h2 class="example-title">球体示例</h2>
+                        <p class="example-description">这是一个简单的球体示例页面。在完整版本中，这里会显示一个Three.js渲染的球体。</p>
+                        <div style="width: 200px; height: 200px; background: radial-gradient(circle, #f39c12, #e74c3c); border-radius: 50%; margin: 0 auto;"></div>
+                        <a href="../index.html" class="back-btn">返回首页</a>
+                    </div>
+                `
+            }
+        };
+        
+        // 显示示例或404页面
+        function showExample() {
+            if (examples[exampleId]) {
+                document.title = `${examples[exampleId].title} - Three.js 示例查看器`;
+                exampleContainer.innerHTML = examples[exampleId].content;
+            } else {
+                document.title = '404 - 页面未找到';
+                exampleContainer.innerHTML = `
+                    <div class="not-found">
+                        <h2>404</h2>
+                        <p>抱歉，您请求的示例不存在或尚未实现。</p>
+                        <a href="../index.html" class="back-btn">返回首页</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // 页面加载完成后显示示例
+        document.addEventListener('DOMContentLoaded', () => {
+            showExample();
+            updateFooterYear();
+        });
+        
+        // 更新页脚年份
+        function updateFooterYear() {
+            const currentYearElement = document.getElementById('currentYear');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+        }
+    </script>
+</body>
+</html>
